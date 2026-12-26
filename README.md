@@ -1,11 +1,11 @@
-# agent-chemdraw
+# dsh-agent-chemdraw
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![check](https://github.com/CHEM-Dylan/agent-chemdraw/actions/workflows/check.yml/badge.svg)](https://github.com/CHEM-Dylan/agent-chemdraw/actions/workflows/check.yml)
+[![check](https://github.com/CHEM-Dylan/dsh-agent-chemdraw/actions/workflows/check.yml/badge.svg)](https://github.com/CHEM-Dylan/dsh-agent-chemdraw/actions/workflows/check.yml)
 [![DeepSeek Harness plugin](https://img.shields.io/badge/DeepSeek%20Harness-plugin-0f9d8f)](https://github.com/topics/dsh-plugin)
 [![Ketcher](https://img.shields.io/badge/Ketcher-3.21.0-blue)](https://github.com/epam/ketcher)
 [![RDKit](https://img.shields.io/badge/RDKit-2026.9.1-orange)](https://www.rdkit.org/)
-[![GitHub stars](https://img.shields.io/github/stars/CHEM-Dylan/agent-chemdraw?style=social)](https://github.com/CHEM-Dylan/agent-chemdraw/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/CHEM-Dylan/dsh-agent-chemdraw?style=social)](https://github.com/CHEM-Dylan/dsh-agent-chemdraw/stargazers)
 
 给 DeepSeek Harness 对话加一块**化学画板**：在独立的系统窗口里用
 [Ketcher](https://github.com/epam/ketcher) 画小分子结构/反应式，或用大分子模式编辑
@@ -45,7 +45,7 @@
 ### 第 1 步：获取插件
 
 ```powershell
-git clone https://github.com/CHEM-Dylan/agent-chemdraw.git
+git clone https://github.com/CHEM-Dylan/dsh-agent-chemdraw.git
 ```
 
 > 没装 git 的话，在仓库页面点绿色 **Code → Download ZIP** 下载并解压，效果一样。
@@ -54,9 +54,9 @@ git clone https://github.com/CHEM-Dylan/agent-chemdraw.git
 ### 第 2 步：在 DSH 中安装
 
 打开 DeepSeek Harness → **插件（Plugins）** → **添加插件（Add plugin）** →
-选择刚下载的 `agent-chemdraw` 文件夹。
+选择刚下载的 `dsh-agent-chemdraw` 文件夹。
 
-> 或者直接对 DSH 里的助手说：“安装本地插件 `<agent-chemdraw 文件夹的完整路径>`”，
+> 或者直接对 DSH 里的助手说：“安装本地插件 `<dsh-agent-chemdraw 文件夹的完整路径>`”，
 > 授权后它会自动完成安装。
 
 ### 第 3 步：验证
@@ -72,12 +72,12 @@ git clone https://github.com/CHEM-Dylan/agent-chemdraw.git
 
 | 现象 | 处理 |
 | --- | --- |
-| 画板一直显示“正在加载编辑器…” | 到 **设置 → 插件** 把「化学画板」停用再启用一次（v1.4.2 起已修复该启动竞态；若仍出现请到 [Issues](https://github.com/CHEM-Dylan/agent-chemdraw/issues) 报告） |
+| 画板一直显示“正在加载编辑器…” | 到 **设置 → 插件** 把「化学画板」停用再启用一次（v1.4.2 起已修复该启动竞态；若仍出现请到 [Issues](https://github.com/CHEM-Dylan/dsh-agent-chemdraw/issues) 报告） |
 | 「3D 视图」提示 RDKit 不可用 | 确认 DSH 自带的 Python 运行时完好；或设置环境变量 `DSH_PYTHON` 指向可用的 python.exe 后重启 DSH |
 | 大分子模式下没有「3D 视图 / 复制图片」 | 目前 3D 转换与图片复制仅支持小分子模式 |
 | 没有弹出独立窗口 | 需要 Windows 10/11 + [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)；Linux/macOS 只能使用应用内窗口 |
 | 想卸载 | 插件页删除即可；用户数据在 `~/.dsh/chem-draw/` 与 `C:\Users\Public\chem-draw\`，可一并手动清理 |
-| 遇到 Bug 或想提需求 | 到 [Issues](https://github.com/CHEM-Dylan/agent-chemdraw/issues) 提交，安全相关问题按 [SECURITY.md](SECURITY.md) 私下报告 |
+| 遇到 Bug 或想提需求 | 到 [Issues](https://github.com/CHEM-Dylan/dsh-agent-chemdraw/issues) 提交，安全相关问题按 [SECURITY.md](SECURITY.md) 私下报告 |
 
 ## 使用
 
@@ -123,7 +123,7 @@ git clone https://github.com/CHEM-Dylan/agent-chemdraw.git
 
 ## 社区与贡献
 
-欢迎反馈与共建：Bug 与需求请提 [Issues](https://github.com/CHEM-Dylan/agent-chemdraw/issues)，
+欢迎反馈与共建：Bug 与需求请提 [Issues](https://github.com/CHEM-Dylan/dsh-agent-chemdraw/issues)，
 安全相关问题按 [SECURITY.md](SECURITY.md) 私下报告，代码贡献见
 [CONTRIBUTING.md](CONTRIBUTING.md)。版本变更见 [CHANGELOG.md](CHANGELOG.md)。
 

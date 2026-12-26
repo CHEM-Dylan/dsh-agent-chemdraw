@@ -30,7 +30,7 @@
 
 ## 安全模型与已知边界
 
-agent-chemdraw 是运行在用户本机的 DeepSeek Harness 插件，默认假设：
+dsh-agent-chemdraw 是运行在用户本机的 DeepSeek Harness 插件，默认假设：
 
 1. **本机单用户可信**。插件通过 DSH 自带的本地 Web 服务提供 `/chem-draw/*` 路由，
    不额外做身份认证；请勿把 DSH Web 端口暴露到不可信网络。

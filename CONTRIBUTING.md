@@ -1,6 +1,6 @@
 # 贡献指南 / Contributing
 
-感谢你对 agent-chemdraw 的关注！这是一个 DeepSeek Harness（DSH）插件，
+感谢你对 dsh-agent-chemdraw 的关注！这是一个 DeepSeek Harness（DSH）插件，
 用 Ketcher 画化学结构、用 RDKit 做 2D→3D 转换。
 
 ## 提 Issue

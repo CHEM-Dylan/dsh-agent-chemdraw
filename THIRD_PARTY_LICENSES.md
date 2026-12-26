@@ -1,6 +1,6 @@
 # 第三方软件归属与许可证 / Third-Party Notices
 
-agent-chemdraw 自身以 MIT 许可证发布（见 `LICENSE`）。本文件给出随仓库分发的
+dsh-agent-chemdraw 自身以 MIT 许可证发布（见 `LICENSE`）。本文件给出随仓库分发的
 第三方组件的版权归属、许可证与修改状态；其中 **Ketcher 与 RDKit 的许可证全文
 完整收录于本文件**，以满足 Apache-2.0 第 4 条与 BSD-3-Clause 第 2 条的再分发要求。
 

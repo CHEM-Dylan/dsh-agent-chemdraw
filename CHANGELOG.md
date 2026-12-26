@@ -3,6 +3,14 @@
 本项目的所有重要变更都会记录在此文件中。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.5.0] - 2026-12-26
+
+### 变更
+- **项目更名为 `dsh-agent-chemdraw`**：GitHub 仓库改为
+  `CHEM-Dylan/dsh-agent-chemdraw`，`package.json` 的 `name`、Client 模块 id 与
+  cordis bundle 名称同步更新；旧仓库地址由 GitHub 自动跳转到新地址。
+- 安装/更新时请使用新的仓库地址（克隆目录名同步变为 `dsh-agent-chemdraw`）。
+
 ## [1.4.6] - 2026-12-12
 
 ### 变更

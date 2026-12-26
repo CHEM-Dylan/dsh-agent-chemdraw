@@ -3,7 +3,7 @@
 - 审计对象：`chem-draw` 插件（版本 1.4.2，DSH 本地 bundle）
 - 审计时间：2026-12-08
 - 审计范围：插件自有源码、随包静态资源、RDKit wheel、打包清单
-- 结论：**未发现敏感信息**；第三方声明原先缺失，已在 `agent-chemdraw` 仓库中补齐；
+- 结论：**未发现敏感信息**；第三方声明原先缺失，已在 `dsh-agent-chemdraw` 仓库中补齐；
   RDKit 未修改（哈希校验通过），Ketcher 为原样预构建产物（结构性核查）。
 
 ---
@@ -167,9 +167,10 @@ C:\Users\<用户名> | AppData | <本机用户名>
 | 声明 cordis 服务依赖 `inject: ['webServer','tools']`，修复启动时序竞态导致的“行 active 但路由未注册”问题 | `src/index.js` |
 | 为关键代码补充注释 | `src/index.js`、`src/client.js`、`src/bridge.py`、三个包装页 |
 | 审计记录 | `docs/COMPLIANCE.md`（本文件） |
+| 项目更名 `agent-chemdraw` → `dsh-agent-chemdraw`（GitHub 仓库、package.json 包名、client id、bundle 名称同步） | `package.json`、`src/client.js`、`src/cordis.patch.yml`、README / CONTRIBUTING / SECURITY / THIRD_PARTY_LICENSES |
 
 > 本机已安装副本（`...\deepseek-harness\default-workspace\chem-draw`）已随以上改动同步更新；
-> 以上改动同样存在于新仓库 `agent-chemdraw`（本仓库）。
+> 以上改动同样存在于新仓库 `dsh-agent-chemdraw`（本仓库）。
 
 ---
 

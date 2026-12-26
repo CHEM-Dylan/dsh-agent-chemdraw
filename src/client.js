@@ -13,7 +13,7 @@
  * - `shell.overlay`           → the floating window with the Ketcher iframe.
  */
 window.__ModuleLoader__.load({
-  id: 'agent-chemdraw',
+  id: 'dsh-agent-chemdraw',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
