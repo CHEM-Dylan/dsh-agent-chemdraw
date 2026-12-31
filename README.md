@@ -1,6 +1,7 @@
 # dsh-agent-chemdraw
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![npm](https://img.shields.io/npm/v/dsh-agent-chemdraw?label=npm&color=cb3837)](https://www.npmjs.com/package/dsh-agent-chemdraw)
 [![check](https://github.com/CHEM-Dylan/dsh-agent-chemdraw/actions/workflows/check.yml/badge.svg)](https://github.com/CHEM-Dylan/dsh-agent-chemdraw/actions/workflows/check.yml)
 [![DeepSeek Harness plugin](https://img.shields.io/badge/DeepSeek%20Harness-plugin-0f9d8f)](https://github.com/topics/dsh-plugin)
 [![Ketcher](https://img.shields.io/badge/Ketcher-3.21.0-blue)](https://github.com/epam/ketcher)
@@ -41,9 +42,22 @@
 
 ## 安装
 
-三步即可，全程不需要会编程。
+两种方式任选其一，全程不需要会编程。
 
-### 第 1 步：获取插件
+### 方式 A：按插件名从 npm 安装（推荐）
+
+打开 DeepSeek Harness → **插件（Plugins）** → **添加插件（Add plugin）** → 输入
+`dsh-agent-chemdraw` → 安装。
+
+> 用的就是 npm 上的 [`dsh-agent-chemdraw`](https://www.npmjs.com/package/dsh-agent-chemdraw) 包。
+> 命令行等价写法：`dsh plugin --profile <profile> add dsh-agent-chemdraw`。
+
+> 也可以对 DSH 里的助手说：“安装 dsh-agent-chemdraw 插件”，
+> 授权后它会通过插件管理工具完成安装。
+
+### 方式 B：从 GitHub 仓库（本地文件夹）
+
+#### 第 1 步：获取插件
 
 ```powershell
 git clone https://github.com/CHEM-Dylan/dsh-agent-chemdraw.git
@@ -52,7 +66,7 @@ git clone https://github.com/CHEM-Dylan/dsh-agent-chemdraw.git
 > 没装 git 的话，在仓库页面点绿色 **Code → Download ZIP** 下载并解压，效果一样。
 > 仓库约 195 MB（克隆后工作区；内含 Ketcher 编辑器与 RDKit 运行时），首次下载需要一点时间。
 
-### 第 2 步：在 DSH 中安装
+#### 第 2 步：在 DSH 中安装
 
 打开 DeepSeek Harness → **插件（Plugins）** → **添加插件（Add plugin）** →
 选择刚下载的 `dsh-agent-chemdraw` 文件夹。
@@ -60,7 +74,7 @@ git clone https://github.com/CHEM-Dylan/dsh-agent-chemdraw.git
 > 或者直接对 DSH 里的助手说：“安装本地插件 `<dsh-agent-chemdraw 文件夹的完整路径>`”，
 > 授权后它会自动完成安装。
 
-### 第 3 步：验证
+### 验证
 
 - 输入框工具行出现 **🧪 化学画板** 按钮；
 - 点击后弹出独立画板窗口（Ketcher 编辑器，右上角 About 显示 v3.21.0）；
