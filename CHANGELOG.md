@@ -3,6 +3,13 @@
 本项目的所有重要变更都会记录在此文件中。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.6.1] - 2027-01-01
+
+### 修复
+- 与 1.6.0 相同的安全修复；重新打包发布：1.6.0 首次上传时误带了 Python
+  `__pycache__` 字节码缓存，该 npm 版本已撤回（unpublish），1.6.1 的 tarball 已清理
+  （2080 files，无 `.pyc`）。
+
 ## [1.6.0] - 2027-01-01
 
 ### 安全
