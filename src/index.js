@@ -213,7 +213,7 @@ function ensurePublicWv2() {
  * Fire-and-forget: the page itself reports loading failures, and the Client
  * half falls back to an in-app window when the window never appears.
  */
-function spawnPopupWindow(url) {
+function spawnPopupWindow(url, authUrl) {
   ensurePublicWv2();
   try {
     spawn(
@@ -224,6 +224,7 @@ function spawnPopupWindow(url) {
         // suppress it too).
         '-NoProfile', '-WindowStyle', 'Hidden', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', POPUP_SCRIPT,
         '-Url', url,
+        ...(authUrl ? ['-AuthUrl', authUrl] : []),
         '-IconPath', POPUP_ICON,
         '-Wv2Dir', POPUP_WV2_DIR,
       ],
@@ -567,20 +568,35 @@ export function apply(ctx) {
     } catch {
       origin = '';
     }
-    // Route admission (DSH >= 0.2.2-rc.3): a registered route defaults to
-    // 'required' (needs a logged-in DSH peer). The plugin's own WebView2
-    // windows have no DSH login cookie, so every /chem-draw route is declared
-    // anonymous explicitly — the pre-admission behaviour. DSH's Connection
-    // source checks still apply to anonymous routes.
-    const dispose = webServer.register({ kind: 'prefix', path: ROUTE, auth: 'anonymous', resource: respond });
+    // Route admission: every /chem-draw route keeps the DSH default
+    // (auth: 'required' — a logged-in DSH peer). The plugin's WebView2 windows
+    // obtain that login cookie themselves: they first open a tokenized
+    // webserver/entry-url URL (see entryAuthUrl), then navigate to their page.
+    const dispose = webServer.register({ kind: 'prefix', path: ROUTE, resource: respond });
     ctx.effect(() => dispose);
+
+    // The host's token provider contributes ?token=… on the app root URL.
+    // Visiting it exchanges the token for the browser login cookie (DSH does
+    // the same when it opens the Web UI). It is only the first hop of a
+    // system-window WebView2, which has its own fresh cookie jar.
+    const entryAuthUrl = () => {
+      try {
+        const entries = [];
+        ctx.emit(webServer, 'webserver/entry-url', origin + '/', entries);
+        for (const entry of entries) {
+          if (entry && typeof entry.url === 'string' && entry.url.includes('token=')) return entry.url;
+        }
+      } catch {
+        /* no token provider: fall back to the plain URL */
+      }
+      return '';
+    };
 
     // The web server answers resource routes only for GET/HEAD, so the 3D
     // conversion endpoint is an exact handler route that serves POST itself.
     const dispose3d = webServer.register({
       kind: 'exact',
       path: ROUTE + '/to3d',
-      auth: 'anonymous',
       handler: async (req, res) => {
         if (req.method !== 'POST') {
           res.statusCode = 405;
@@ -621,7 +637,6 @@ export function apply(ctx) {
     const disposeOpen3d = webServer.register({
       kind: 'exact',
       path: ROUTE + '/open3d',
-      auth: 'anonymous',
       handler: async (req, res) => {
         if (req.method !== 'POST') {
           res.statusCode = 405;
@@ -668,7 +683,7 @@ export function apply(ctx) {
           // structures would otherwise exceed the HTTP header-size limit and
           // the window would get an HTTP 431.
           const id = storeMolfile(payload.molfile);
-          opened = spawnPopupWindow(origin + '/chem-draw/3d.html?id=' + id);
+          opened = spawnPopupWindow(origin + '/chem-draw/3d.html?id=' + id, entryAuthUrl());
         }
         res.statusCode = 200;
         res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -683,7 +698,6 @@ export function apply(ctx) {
     const disposeBoards = webServer.register({
       kind: 'exact',
       path: ROUTE + '/boards',
-      auth: 'anonymous',
       handler: async (req, res) => {
         if (req.method === 'GET') {
           res.statusCode = 200;
@@ -767,7 +781,6 @@ export function apply(ctx) {
     const disposeOpenBoard = webServer.register({
       kind: 'exact',
       path: ROUTE + '/open-board',
-      auth: 'anonymous',
       handler: async (req, res) => {
         if (req.method !== 'POST') {
           res.statusCode = 405;
@@ -816,7 +829,7 @@ export function apply(ctx) {
           if (mode) query.push('mode=' + mode);
           const url = origin + '/chem-draw/board.html'
             + (query.length ? ('?' + query.join('&')) : '');
-          opened = spawnPopupWindow(url);
+          opened = spawnPopupWindow(url, entryAuthUrl());
         }
         res.statusCode = 200;
         res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -831,7 +844,6 @@ export function apply(ctx) {
     const disposeAction = webServer.register({
       kind: 'exact',
       path: ROUTE + '/native-action',
-      auth: 'anonymous',
       handler: async (req, res) => {
         if (req.method === 'GET') {
           const value = nativeAction;
@@ -897,7 +909,6 @@ export function apply(ctx) {
     const disposeLoadReport = webServer.register({
       kind: 'exact',
       path: ROUTE + '/load-report',
-      auth: 'anonymous',
       handler: async (req, res) => {
         if (req.method !== 'POST') {
           res.statusCode = 405;
@@ -1063,7 +1074,7 @@ export function apply(ctx) {
           const url = origin + '/chem-draw/agent-popup.html'
             + (large ? ('?id=' + storeStructure(finalStructure)) : ('?structure=' + encodeURIComponent(finalStructure)))
             + '&mode=' + mode;
-          spawnPopupWindow(url);
+          spawnPopupWindow(url, entryAuthUrl());
         }
         // Keep the pending entry: the popup page (in the system window) acks
         // after it draws; when no system window can be shown, the in-app

@@ -3,6 +3,16 @@
 本项目的所有重要变更都会记录在此文件中。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.6.0] - 2027-01-01
+
+### 安全
+- **路由准入回归 DSH 默认的 `auth: 'required'`**：撤销 1.5.1 的 `auth: 'anonymous'` 声明，
+  全部 `/chem-draw/*` 路由现在要求已登录的 DSH peer。
+- 系统窗口（画板 / 3D / 助手弹窗）的 WebView2 改为先打开宿主通过 `webserver/entry-url`
+  提供的带 `?token=…` 入口 URL（与 DSH 打开 Web UI 同一条登录路径）换取登录 Cookie，
+  再导航到自己的页面——因此不需要匿名路由。Cookie 只存在于该窗口自己的 WebView2 数据
+  目录，窗口关闭即删除。
+
 ## [1.5.1] - 2026-12-31
 
 ### 修复

@@ -1,4 +1,4 @@
-param([string]$Url, [string]$IconPath, [string]$Wv2Dir)
+param([string]$Url, [string]$IconPath, [string]$Wv2Dir, [string]$AuthUrl)
 
 # Native system window for agent-drawn structures: a WinForms window hosting
 # an Edge WebView2 control pointed at the plugin's popup page. The standard
@@ -238,7 +238,27 @@ $web.add_CoreWebView2InitializationCompleted({
     } catch {
       # the wrapper page's own polling still applies the layout fix
     }
-    $core.Navigate($Url)
+    # A system-window WebView2 has its own fresh cookie jar, so it is not
+    # logged into DSH. When the host supplies an authenticated entry URL
+    # (the app root with ?token=...), load it first: DSH exchanges the token
+    # for its login cookie and redirects to the root page. Then go to the
+    # real page: it is now authenticated, so auth: 'required' routes admit us.
+    $script:chemdrawTargetUrl = $Url
+    if (-not [string]::IsNullOrEmpty($AuthUrl)) {
+      $script:chemdrawAuthPending = $true
+      $core.add_NavigationCompleted({
+        param($s3, $e3)
+        if ($script:chemdrawAuthPending) {
+          $script:chemdrawAuthPending = $false
+          if ($e3.IsSuccess) {
+            try { $s3.Navigate($script:chemdrawTargetUrl) } catch { }
+          }
+        }
+      })
+      $core.Navigate($AuthUrl)
+    } else {
+      $core.Navigate($Url)
+    }
   } else {
     try {
       $msg = ''

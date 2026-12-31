@@ -128,13 +128,13 @@ git clone https://github.com/CHEM-Dylan/dsh-agent-chemdraw.git
 
 ## 安全
 
-- 插件不读取、不存储、不上传任何 API Key、Cookie 或凭据。本地持久化数据仅包括：
-  用户主动保存的画板（`~/.dsh/chem-draw/boards.json`）以及加载诊断日志与文库快照
-  （`C:\Users\Public\chem-draw\load-report.log`、`library-ket.json`）。
-- 所有 `/chem-draw/*` 路由都注册在 DSH 本地 Web 服务上，并按 DSH 的**路由准入**显式声明为
-  `auth: 'anonymous'`——插件自己的 WebView2 系统窗口（画板 / 3D / 助手弹窗）没有 DSH 登录
-  Cookie，需要直接访问这些页面与接口；DSH Connection 对匿名路由仍做来源校验。请求体有大小
-  上限，静态文件路径做了归一化并限制在 `assets/` 内。
+- 插件不上传任何 API Key、Cookie 或凭据；WebView2 弹窗的 DSH 登录 Cookie 由宿主通过入口
+  token URL 签发。本地持久化数据仅包括：用户主动保存的画板（`~/.dsh/chem-draw/boards.json`）
+  以及加载诊断日志与文库快照（`C:\Users\Public\chem-draw\load-report.log`、`library-ket.json`）。
+- 所有 `/chem-draw/*` 路由都注册在 DSH 本地 Web 服务上，并保持 DSH 默认的**路由准入**
+  （`auth: 'required'`，需要已登录的 DSH peer）。独立系统窗口（画板 / 3D / 助手弹窗）的
+  WebView2 会先打开宿主提供的带 token 入口 URL 换取登录 Cookie，再进入自己的页面；请求体有
+  大小上限，静态文件路径做了归一化并限制在 `assets/` 内。
 - 已知边界（如 `C:\Users\Public\chem-draw` 为多用户可写目录）与漏洞报告方式见
   **[SECURITY.md](SECURITY.md)**。
 
