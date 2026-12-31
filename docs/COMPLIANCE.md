@@ -168,6 +168,7 @@ C:\Users\<用户名> | AppData | <本机用户名>
 | 为关键代码补充注释 | `src/index.js`、`src/client.js`、`src/bridge.py`、三个包装页 |
 | 审计记录 | `docs/COMPLIANCE.md`（本文件） |
 | 项目更名 `agent-chemdraw` → `dsh-agent-chemdraw`（GitHub 仓库、package.json 包名、client id、bundle 名称同步） | `package.json`、`src/client.js`、`src/cordis.patch.yml`、README / CONTRIBUTING / SECURITY / THIRD_PARTY_LICENSES |
+| 适配 DSH 0.4：全部 `webServer.register` 路由显式 `auth: 'anonymous'`；`package.json` 增加 `engines.dsh: ^0.4.0-rc.2`（2026-12-31，v1.5.1） | `src/index.js`、`package.json`、README、SECURITY.md、CHANGELOG.md |
 
 > 本机已安装副本（`...\deepseek-harness\default-workspace\chem-draw`）已随以上改动同步更新；
 > 以上改动同样存在于新仓库 `dsh-agent-chemdraw`（本仓库）。

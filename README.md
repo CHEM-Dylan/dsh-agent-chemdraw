@@ -34,6 +34,7 @@
 | 依赖 | 说明 |
 | --- | --- |
 | DeepSeek Harness | 桌面版（Web UI 亦可，但系统窗口功能需要本机 Windows） |
+| DSH 版本 | 由 `engines.dsh` 声明 `^0.4.0-rc.2`（已在 0.4.0-rc.2 上验证） |
 | Windows 10/11 | 需要 WebView2 Evergreen Runtime（Win11 与新版 Win10 默认自带） |
 | Python 3.12 | 优先使用 DSH 运行时内置的 Python；也可用 `DSH_PYTHON` 指定 |
 | 磁盘 | 约 195 MB（内含 Ketcher 构建与 RDKit wheel） |
@@ -116,8 +117,10 @@ git clone https://github.com/CHEM-Dylan/dsh-agent-chemdraw.git
 - 插件不读取、不存储、不上传任何 API Key、Cookie 或凭据。本地持久化数据仅包括：
   用户主动保存的画板（`~/.dsh/chem-draw/boards.json`）以及加载诊断日志与文库快照
   （`C:\Users\Public\chem-draw\load-report.log`、`library-ket.json`）。
-- 所有 `/chem-draw/*` 路由都注册在 DSH 本地 Web 服务上，请求体有大小上限，静态文件
-  路径做了归一化并限制在 `assets/` 内。
+- 所有 `/chem-draw/*` 路由都注册在 DSH 本地 Web 服务上，并按 DSH 的**路由准入**显式声明为
+  `auth: 'anonymous'`——插件自己的 WebView2 系统窗口（画板 / 3D / 助手弹窗）没有 DSH 登录
+  Cookie，需要直接访问这些页面与接口；DSH Connection 对匿名路由仍做来源校验。请求体有大小
+  上限，静态文件路径做了归一化并限制在 `assets/` 内。
 - 已知边界（如 `C:\Users\Public\chem-draw` 为多用户可写目录）与漏洞报告方式见
   **[SECURITY.md](SECURITY.md)**。
 

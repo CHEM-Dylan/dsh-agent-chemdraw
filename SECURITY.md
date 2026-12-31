@@ -32,8 +32,10 @@
 
 dsh-agent-chemdraw 是运行在用户本机的 DeepSeek Harness 插件，默认假设：
 
-1. **本机单用户可信**。插件通过 DSH 自带的本地 Web 服务提供 `/chem-draw/*` 路由，
-   不额外做身份认证；请勿把 DSH Web 端口暴露到不可信网络。
+1. **本机单用户可信**。插件通过 DSH 自带的本地 Web 服务提供 `/chem-draw/*` 路由，并按 DSH
+   的路由准入（route admission）显式声明为 `auth: 'anonymous'`：插件自己的 WebView2
+   系统窗口（画板 / 3D / 助手弹窗）不带 DSH 登录 Cookie，需要直接访问这些页面与接口。
+   DSH Connection 对匿名路由仍做来源校验；请勿把 DSH Web 端口暴露到不可信网络。
 2. **不处理任何密钥**。插件不读取、不写入、不上传 API Key、Cookie 或凭据；
    本地持久化数据仅包括用户主动保存的画板（`~/.dsh/chem-draw/boards.json`）
    与加载诊断日志/文库快照（`C:\Users\Public\chem-draw\load-report.log`、

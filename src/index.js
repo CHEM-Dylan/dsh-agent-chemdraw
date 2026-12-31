@@ -567,7 +567,12 @@ export function apply(ctx) {
     } catch {
       origin = '';
     }
-    const dispose = webServer.register({ kind: 'prefix', path: ROUTE, resource: respond });
+    // Route admission (DSH >= 0.2.2-rc.3): a registered route defaults to
+    // 'required' (needs a logged-in DSH peer). The plugin's own WebView2
+    // windows have no DSH login cookie, so every /chem-draw route is declared
+    // anonymous explicitly — the pre-admission behaviour. DSH's Connection
+    // source checks still apply to anonymous routes.
+    const dispose = webServer.register({ kind: 'prefix', path: ROUTE, auth: 'anonymous', resource: respond });
     ctx.effect(() => dispose);
 
     // The web server answers resource routes only for GET/HEAD, so the 3D
@@ -575,6 +580,7 @@ export function apply(ctx) {
     const dispose3d = webServer.register({
       kind: 'exact',
       path: ROUTE + '/to3d',
+      auth: 'anonymous',
       handler: async (req, res) => {
         if (req.method !== 'POST') {
           res.statusCode = 405;
@@ -615,6 +621,7 @@ export function apply(ctx) {
     const disposeOpen3d = webServer.register({
       kind: 'exact',
       path: ROUTE + '/open3d',
+      auth: 'anonymous',
       handler: async (req, res) => {
         if (req.method !== 'POST') {
           res.statusCode = 405;
@@ -676,6 +683,7 @@ export function apply(ctx) {
     const disposeBoards = webServer.register({
       kind: 'exact',
       path: ROUTE + '/boards',
+      auth: 'anonymous',
       handler: async (req, res) => {
         if (req.method === 'GET') {
           res.statusCode = 200;
@@ -759,6 +767,7 @@ export function apply(ctx) {
     const disposeOpenBoard = webServer.register({
       kind: 'exact',
       path: ROUTE + '/open-board',
+      auth: 'anonymous',
       handler: async (req, res) => {
         if (req.method !== 'POST') {
           res.statusCode = 405;
@@ -822,6 +831,7 @@ export function apply(ctx) {
     const disposeAction = webServer.register({
       kind: 'exact',
       path: ROUTE + '/native-action',
+      auth: 'anonymous',
       handler: async (req, res) => {
         if (req.method === 'GET') {
           const value = nativeAction;
@@ -887,6 +897,7 @@ export function apply(ctx) {
     const disposeLoadReport = webServer.register({
       kind: 'exact',
       path: ROUTE + '/load-report',
+      auth: 'anonymous',
       handler: async (req, res) => {
         if (req.method !== 'POST') {
           res.statusCode = 405;

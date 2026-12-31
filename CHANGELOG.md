@@ -3,6 +3,16 @@
 本项目的所有重要变更都会记录在此文件中。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.5.1] - 2026-12-31
+
+### 修复
+- **适配 DSH 的路由准入（route admission）**：DSH ≥ 0.2.2-rc.3 的 WebServer 路由默认
+  `auth: 'required'`；独立系统窗口（WebView2，无 DSH 登录 Cookie）访问画板/3D 页会被
+  401 拒绝。现为全部 `/chem-draw/*` 路由显式声明 `auth: 'anonymous'`，恢复本地窗口的
+  原有行为（DSH Connection 的来源校验仍适用于匿名路由）。
+- `package.json` 新增 `engines.dsh: ^0.4.0-rc.2`（已在 DSH 0.4.0-rc.2 上验证；
+  更早的 DSH 版本不再被声明支持）。
+
 ## [1.5.0] - 2026-12-26
 
 ### 变更
